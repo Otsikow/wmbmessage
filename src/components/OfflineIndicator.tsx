@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Wifi, WifiOff, RefreshCw } from 'lucide-react';
+import { Wifi, WifiOff, RefreshCw, X } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -7,9 +7,27 @@ import { useAuth } from '@/contexts/AuthContext';
 import { offlineStorage, STORES } from '@/lib/offlineStorage';
 import type { UserNote } from '@/hooks/useNotes';
 
+type BackgroundSyncRegistration = ServiceWorkerRegistration & {
+  sync: { register: (tag: string) => Promise<void> };
+};
+
+const registerBackgroundSync = async () => {
+  const supported =
+    'serviceWorker' in navigator &&
+    'ServiceWorkerRegistration' in window &&
+    'sync' in window.ServiceWorkerRegistration.prototype;
+
+  if (!supported) return false;
+
+  const registration = await navigator.serviceWorker.ready as BackgroundSyncRegistration;
+  await registration.sync.register('sync-offline-changes');
+  return true;
+};
+
 export const OfflineIndicator = () => {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [showIndicator, setShowIndicator] = useState(false);
+  const [dismissedPendingSync, setDismissedPendingSync] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [pendingNotesCount, setPendingNotesCount] = useState(0);
   const { toast } = useToast();
@@ -37,41 +55,26 @@ export const OfflineIndicator = () => {
   useEffect(() => {
     const handleOnline = () => {
       setIsOnline(true);
+      setDismissedPendingSync(false);
       setShowIndicator(true);
-      toast({
-        title: 'Back Online',
-        description: 'Your connection has been restored. Syncing changes...',
-        duration: 3000,
+
+      void registerBackgroundSync().catch((error) => {
+        console.error('Background sync registration failed:', error);
       });
 
-      // Trigger background sync (if supported)
-      if ('serviceWorker' in navigator && 'sync' in (window as any).ServiceWorkerRegistration.prototype) {
-        navigator.serviceWorker.ready.then((registration) => {
-          return (registration as any).sync.register('sync-offline-changes');
-        }).catch((error) => {
-          console.error('Background sync registration failed:', error);
-        });
-      }
-
-      // Auto-hide after 5 seconds
-      setTimeout(() => setShowIndicator(false), 5000);
       void fetchPendingNotes();
     };
 
     const handleOffline = () => {
       setIsOnline(false);
+      setDismissedPendingSync(false);
       setShowIndicator(true);
-      toast({
-        title: 'You\'re Offline',
-        description: 'You can continue reading. Changes will sync when reconnected.',
-        variant: 'destructive',
-      });
     };
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Show indicator if starting offline
+    // Show one dismissible indicator if starting offline.
     if (!navigator.onLine) {
       setShowIndicator(true);
     }
@@ -80,7 +83,14 @@ export const OfflineIndicator = () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [fetchPendingNotes, toast]);
+  }, [fetchPendingNotes]);
+
+  useEffect(() => {
+    if (!isOnline || !showIndicator || pendingNotesCount > 0) return;
+
+    const timeout = window.setTimeout(() => setShowIndicator(false), 4000);
+    return () => window.clearTimeout(timeout);
+  }, [isOnline, pendingNotesCount, showIndicator]);
 
   useEffect(() => {
     let isMounted = true;
@@ -101,6 +111,10 @@ export const OfflineIndicator = () => {
     };
   }, [fetchPendingNotes]);
 
+  useEffect(() => {
+    if (pendingNotesCount > 0) setDismissedPendingSync(false);
+  }, [pendingNotesCount]);
+
   const handleManualSync = async () => {
     if (!isOnline) {
       toast({
@@ -113,9 +127,8 @@ export const OfflineIndicator = () => {
 
     setIsSyncing(true);
     try {
-      if ('serviceWorker' in navigator && 'sync' in (window as any).ServiceWorkerRegistration.prototype) {
-        const registration = await navigator.serviceWorker.ready;
-        await (registration as any).sync.register('sync-offline-changes');
+      const registered = await registerBackgroundSync();
+      if (registered) {
         toast({
           title: 'Sync Complete',
           description: 'Your offline changes have been synced.',
@@ -134,68 +147,57 @@ export const OfflineIndicator = () => {
     }
   };
 
-  if (!showIndicator && isOnline && pendingNotesCount === 0) {
-    return null;
-  }
-
   const hasPendingNotes = pendingNotesCount > 0;
   const pendingNotesLabel = `${pendingNotesCount} offline note${pendingNotesCount === 1 ? '' : 's'}`;
+  const visible = showIndicator || (isOnline && hasPendingNotes && !dismissedPendingSync);
+
+  if (!visible) return null;
+
+  const dismiss = () => {
+    setShowIndicator(false);
+    if (hasPendingNotes) setDismissedPendingSync(true);
+  };
 
   return (
-    <div className="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-md px-4">
-      <Alert
-        className={`shadow-lg border-2 transition-all duration-300 ${
-          isOnline && !hasPendingNotes
-            ? 'bg-green-50 border-green-500 dark:bg-green-950 dark:border-green-700'
-            : 'bg-yellow-50 border-yellow-500 dark:bg-yellow-950 dark:border-yellow-700'
-        }`}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {isOnline ? (
-              <Wifi
-                className={`h-5 w-5 ${
-                  hasPendingNotes
-                    ? 'text-yellow-600 dark:text-yellow-400'
-                    : 'text-green-600 dark:text-green-400'
-                }`}
-              />
-            ) : (
-              <WifiOff className="h-5 w-5 text-yellow-600 dark:text-yellow-400" />
-            )}
-            <AlertDescription className="font-medium">
-              {isOnline ? (
-                <span
-                  className={
-                    hasPendingNotes
-                      ? 'text-yellow-800 dark:text-yellow-200'
-                      : 'text-green-800 dark:text-green-200'
-                  }
-                >
-                  {hasPendingNotes
-                    ? `Sync pending - ${pendingNotesLabel}`
-                    : 'Connected - All changes saved'}
-                </span>
-              ) : (
-                <span className="text-yellow-800 dark:text-yellow-200">
-                  Offline Mode - Reading locally
-                  {hasPendingNotes ? ` • ${pendingNotesLabel} waiting to sync` : ''}
-                </span>
-              )}
-            </AlertDescription>
-          </div>
-          
-          {isOnline && (
+    <div className="pointer-events-none fixed inset-x-0 top-[calc(3.5rem+0.5rem+env(safe-area-inset-top))] z-50 flex justify-center px-3 md:top-[4.5rem]">
+      <Alert className="pointer-events-auto w-full max-w-md border-border bg-background/95 px-3 py-2.5 text-foreground shadow-lg backdrop-blur">
+        <div className="flex items-center gap-2.5">
+          {isOnline ? (
+            <Wifi className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          ) : (
+            <WifiOff className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          )}
+
+          <AlertDescription className="min-w-0 flex-1 text-sm font-medium leading-5 text-foreground">
+            {isOnline
+              ? hasPendingNotes
+                ? `${pendingNotesLabel} waiting to sync`
+                : 'Back online — all changes saved'
+              : `Offline — reading saved content${hasPendingNotes ? ` • ${pendingNotesLabel} waiting to sync` : ''}`}
+          </AlertDescription>
+
+          {isOnline && hasPendingNotes && (
             <Button
-              size="sm"
+              size="icon"
               variant="ghost"
               onClick={handleManualSync}
               disabled={isSyncing}
-              className="ml-2"
+              className="h-11 w-11 shrink-0 sm:h-9 sm:w-9"
+              aria-label="Sync offline notes"
             >
-              <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${isSyncing ? 'animate-spin' : ''}`} aria-hidden="true" />
             </Button>
           )}
+
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={dismiss}
+            className="h-11 w-11 shrink-0 sm:h-9 sm:w-9"
+            aria-label="Dismiss connection status"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </Button>
         </div>
       </Alert>
     </div>
