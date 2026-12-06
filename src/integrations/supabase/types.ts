@@ -24,6 +24,7 @@ export type Database = {
           source_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string | null
@@ -56,6 +57,7 @@ export type Database = {
           updated_at: string | null
           verse: number
         }
+        ComputedFields: never
         Insert: {
           book: string
           chapter: number
@@ -94,6 +96,7 @@ export type Database = {
           to_verse: number
           to_verse_end: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           from_book: string
@@ -135,6 +138,7 @@ export type Database = {
           verse_text: string
           verse_verse: number
         }
+        ComputedFields: never
         Insert: {
           content_date: string
           created_at?: string | null
@@ -190,6 +194,7 @@ export type Database = {
           user_id: string | null
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           city: string
@@ -255,18 +260,19 @@ export type Database = {
           created_at: string
           id: string
           status: string
-          submitted_church_payload: Json
+          submitted_church_payload: NonNullable<Json>
           submitter_email: string | null
           submitter_user_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           affirmation_checkbox?: boolean
           created_at?: string
           id?: string
           status?: string
-          submitted_church_payload: Json
+          submitted_church_payload: NonNullable<Json>
           submitter_email?: string | null
           submitter_user_id?: string | null
           updated_at?: string
@@ -277,7 +283,7 @@ export type Database = {
           created_at?: string
           id?: string
           status?: string
-          submitted_church_payload?: Json
+          submitted_church_payload?: NonNullable<Json>
           submitter_email?: string | null
           submitter_user_id?: string | null
           updated_at?: string
@@ -309,6 +315,7 @@ export type Database = {
           website: string | null
           whatsapp_number: string
         }
+        ComputedFields: never
         Insert: {
           address_line_1: string
           address_line_2?: string | null
@@ -374,6 +381,7 @@ export type Database = {
           topic: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -414,6 +422,7 @@ export type Database = {
           user_id: string
           verse_reference: string | null
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -449,6 +458,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content: string
@@ -488,6 +498,7 @@ export type Database = {
           id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -517,6 +528,7 @@ export type Database = {
           reference_note: string | null
           sermon_id: string
         }
+        ComputedFields: never
         Insert: {
           bible_book: string
           bible_chapter: number
@@ -555,6 +567,7 @@ export type Database = {
           paragraph_number: number
           sermon_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -589,6 +602,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           date: string
@@ -627,6 +641,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -672,6 +687,7 @@ export type Database = {
           sermon_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -714,6 +730,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           from_book: string
@@ -758,6 +775,7 @@ export type Database = {
           user_id: string
           verse: number
         }
+        ComputedFields: never
         Insert: {
           book: string
           chapter: number
@@ -796,6 +814,7 @@ export type Database = {
           user_id: string
           verse_reference: string | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -831,6 +850,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -858,6 +878,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bible_version?: string | null
           color_scheme?: string | null
