@@ -10,7 +10,6 @@ import {
   Search,
 } from "lucide-react";
 import DailyQuote from "@/components/DailyQuote";
-import RecentBibleVerses from "@/components/RecentBibleVerses";
 import logoImage from "@/assets/logo-hero.png";
 
 const secondaryActions = [
@@ -89,7 +88,6 @@ export default function Hero() {
         
         <div className="home-content relative z-10 space-y-8 py-8 sm:space-y-10 sm:py-12">
           <DailyQuote />
-          <RecentBibleVerses />
         </div>
       </div>
     </section>
