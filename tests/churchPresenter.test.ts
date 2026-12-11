@@ -6,7 +6,7 @@ describe("Church Presenter download package", () => {
   test("links directly to the ZIP download, not a provider preview page", () => {
     assert.equal(
       CHURCH_PRESENTER.downloadUrl,
-      "https://messageguide-downloads.vercel.app/church-presenter.zip",
+      "https://downloads.messageguide.org/church-presenter.zip",
     );
     assert.doesNotMatch(CHURCH_PRESENTER.downloadUrl, /\/view/);
   });
