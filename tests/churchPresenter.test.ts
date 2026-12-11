@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { CHURCH_PRESENTER, CHURCH_PRESENTER_PATH } from "@/lib/churchPresenter";
 
 describe("Church Presenter download package", () => {
-  test("links directly to the ZIP download, not the Drive preview", () => {
+  test("links directly to the ZIP download, not a provider preview page", () => {
     assert.equal(
-      CHURCH_PRESENTER.driveUrl,
-      "https://drive.usercontent.google.com/download?id=12NsItXmQksfVy_NRZjRRsPcvkD7gCVIx&export=download&confirm=t",
+      CHURCH_PRESENTER.downloadUrl,
+      "https://github.com/Otsikow/wmbmessage/releases/download/church-presenter-offline/Church-Presenter.zip",
     );
-    assert.doesNotMatch(CHURCH_PRESENTER.driveUrl, /\/view/);
+    assert.doesNotMatch(CHURCH_PRESENTER.downloadUrl, /\/view/);
   });
 
   test("first step tells users to download and unzip the ZIP", () => {

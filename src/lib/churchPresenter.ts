@@ -10,8 +10,8 @@ export const CHURCH_PRESENTER = {
   format: "ZIP archive",
   contents: "Songs, KJV Bible, William Branham messages",
   browsers,
-  driveUrl:
-    "https://drive.usercontent.google.com/download?id=12NsItXmQksfVy_NRZjRRsPcvkD7gCVIx&export=download&confirm=t",
+  downloadUrl:
+    "https://github.com/Otsikow/wmbmessage/releases/download/church-presenter-offline/Church-Presenter.zip",
   requiresSignIn: false,
   steps: [
     "Download the ZIP file and unzip it on your computer.",

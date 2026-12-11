@@ -95,7 +95,7 @@ export default function Downloads() {
                   </p>
                   <Button asChild className="mt-5 min-h-[44px] w-full sm:w-auto">
                     <a
-                      href={CHURCH_PRESENTER.driveUrl}
+                      href={CHURCH_PRESENTER.downloadUrl}
                       aria-describedby="church-presenter-download-details"
                     >
                       <FileDown className="mr-2 h-4 w-4" aria-hidden="true" />
