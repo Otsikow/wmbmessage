@@ -5,7 +5,7 @@ export const CHURCH_PRESENTER = {
   title: "Church Presenter",
   type: "ZIP",
   description:
-    "Put lyrics, Scripture and message excerpts on screen during church services. After downloading, you can use the presenter offline.",
+    "Put lyrics, Scripture and message excerpts on screen during church services. After downloading, you can use the presenter offline. You can edit song titles and lyrics for built-in songs and songs you add.",
   size: "About 35 MB",
   format: "ZIP archive",
   contents: "Songs, KJV Bible, William Branham messages",
