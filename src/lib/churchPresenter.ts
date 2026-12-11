@@ -11,7 +11,7 @@ export const CHURCH_PRESENTER = {
   contents: "Songs, KJV Bible, William Branham messages",
   browsers,
   downloadUrl:
-    "https://github.com/Otsikow/wmbmessage/releases/download/church-presenter-offline/Church-Presenter.zip",
+    "https://messageguide-downloads.vercel.app/church-presenter.zip",
   requiresSignIn: false,
   steps: [
     "Download the ZIP file and unzip it on your computer.",
