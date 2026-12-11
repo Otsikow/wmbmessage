@@ -96,8 +96,6 @@ export default function Downloads() {
                   <Button asChild className="mt-5 min-h-[44px] w-full sm:w-auto">
                     <a
                       href={CHURCH_PRESENTER.driveUrl}
-                      target="_blank"
-                      rel="noreferrer"
                       aria-describedby="church-presenter-download-details"
                     >
                       <FileDown className="mr-2 h-4 w-4" aria-hidden="true" />
@@ -105,7 +103,7 @@ export default function Downloads() {
                     </a>
                   </Button>
                   <p id="church-presenter-download-details" className="mt-2 text-xs text-muted-foreground">
-                    {CHURCH_PRESENTER.format} · {CHURCH_PRESENTER.size} · Opens Google Drive in a new tab
+                    {CHURCH_PRESENTER.format} · {CHURCH_PRESENTER.size}
                   </p>
                 </div>
 

@@ -11,10 +11,10 @@ export const CHURCH_PRESENTER = {
   contents: "Songs, KJV Bible, William Branham messages",
   browsers,
   driveUrl:
-    "https://drive.google.com/file/d/12NsItXmQksfVy_NRZjRRsPcvkD7gCVIx/view",
+    "https://drive.usercontent.google.com/download?id=12NsItXmQksfVy_NRZjRRsPcvkD7gCVIx&export=download&confirm=t",
   requiresSignIn: false,
   steps: [
-    "Download the ZIP file from Google Drive and unzip it on your computer.",
+    "Download the ZIP file and unzip it on your computer.",
     `Open Church Presenter.html from the extracted folder in ${browsers}.`,
     "Connect your projector or second screen, set it to extend your desktop, then choose Show on audience screen in the presenter. See Start Here.txt for the full setup.",
   ],

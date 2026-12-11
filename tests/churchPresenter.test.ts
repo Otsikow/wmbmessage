@@ -3,11 +3,16 @@ import assert from "node:assert/strict";
 import { CHURCH_PRESENTER, CHURCH_PRESENTER_PATH } from "@/lib/churchPresenter";
 
 describe("Church Presenter download package", () => {
-  test("links to the exact Drive file the user supplied", () => {
+  test("links directly to the ZIP download, not the Drive preview", () => {
     assert.equal(
       CHURCH_PRESENTER.driveUrl,
-      "https://drive.google.com/file/d/12NsItXmQksfVy_NRZjRRsPcvkD7gCVIx/view",
+      "https://drive.usercontent.google.com/download?id=12NsItXmQksfVy_NRZjRRsPcvkD7gCVIx&export=download&confirm=t",
     );
+    assert.doesNotMatch(CHURCH_PRESENTER.driveUrl, /\/view/);
+  });
+
+  test("first step tells users to download and unzip the ZIP", () => {
+    assert.equal(CHURCH_PRESENTER.steps[0], "Download the ZIP file and unzip it on your computer.");
   });
 
   test("requires no MessageGuide sign-in", () => {
