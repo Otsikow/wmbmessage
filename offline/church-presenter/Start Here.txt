@@ -1,0 +1,25 @@
+Church Presenter | Offline copy
+A product of MessageGuide.org
+Learn more and find downloads at https://messageguide.org/downloads
+
+1. Extract the ZIP and open Church Presenter.html in Brave, Chrome or Edge.
+2. Choose a song, a King James Bible passage or a William Branham message.
+3. Choose Present full screen for this screen, or Show on audience screen
+   for a separate display. Move the audience window to the church screen and
+   double-click it for full screen. Press C to return to the presenter controls
+   in single-screen full screen, B to blank, or S to restore output.
+
+The HTML contains the libraries, themes, built-in backgrounds and logo.
+Church Presenter Logo.png is a separate copy of the same logo.
+Church Presenter.ico is included for use as a Windows shortcut icon.
+
+If you keep the folder in iCloud Drive, use Finder’s Keep Downloaded option
+and let the download finish before going offline.
+
+To edit a song, select it and choose Edit song in the Projection preview.
+Change the title or lyrics, then choose Save changes. Leave a blank line
+between verses and put [Chorus] on its own line before the chorus lyrics.
+
+Edits are saved in the browser you use to open the presenter. To back them up
+or carry your edited songs and backgrounds to another computer, use
+Settings → Download full app on your working copy.
