@@ -26,7 +26,7 @@ export default function About() {
 
       <div className="flex-1 w-full py-6 sm:py-8 pb-24 md:pb-8">
         <div className="px-4 sm:px-6 md:px-8 lg:px-12 max-w-4xl mx-auto space-y-6 sm:space-y-8">
-          <div className="bg-card border border-border rounded-lg p-6 sm:p-8 text-center space-y-4">
+          <div className="bg-card border border-border rounded-lg p-4 sm:p-8 text-center space-y-4">
             <img src={logoImage} alt="MessageGuide Logo" className="h-16 sm:h-20 w-auto mx-auto" />
             <h2 className="text-xl sm:text-2xl font-bold">MessageGuide</h2>
             <p className="text-sm sm:text-base text-muted-foreground">
@@ -35,8 +35,8 @@ export default function About() {
           </div>
 
           <div className="space-y-4">
-            <div className="bg-card border border-border rounded-lg p-6 sm:p-8">
-              <div className="flex items-start gap-3 sm:gap-4">
+            <div className="bg-card border border-border rounded-lg p-4 sm:p-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
                 <Heart className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0 mt-1" />
                 <div className="space-y-2">
                   <h3 className="text-base sm:text-lg font-semibold">Our Mission</h3>
@@ -48,8 +48,8 @@ export default function About() {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-lg p-6 sm:p-8">
-              <div className="flex items-start gap-3 sm:gap-4">
+            <div className="bg-card border border-border rounded-lg p-4 sm:p-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
                 <Users className="h-6 w-6 sm:h-8 sm:w-8 text-secondary shrink-0 mt-1" />
                 <div className="space-y-2">
                   <h3 className="text-base sm:text-lg font-semibold">Our Community</h3>
@@ -61,8 +61,8 @@ export default function About() {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-lg p-6 sm:p-8">
-              <div className="flex items-start gap-3 sm:gap-4">
+            <div className="bg-card border border-border rounded-lg p-4 sm:p-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
                 <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-accent shrink-0 mt-1" />
                 <div className="space-y-2">
                   <h3 className="text-base sm:text-lg font-semibold">Our Features</h3>
@@ -78,7 +78,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="bg-card border border-border rounded-lg p-6 sm:p-8 text-center space-y-3">
+          <div className="bg-card border border-border rounded-lg p-4 sm:p-8 text-center space-y-3">
             <p className="text-xs sm:text-sm text-muted-foreground">
               Version 1.0.0 • © 2025 MessageGuide
             </p>

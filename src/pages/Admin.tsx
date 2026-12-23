@@ -211,8 +211,8 @@ export default function Admin() {
       <Header showBackButton />
       <main className="container mx-auto max-w-6xl px-4 py-8 space-y-8">
         <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Shield className="h-8 w-8" />
+          <h1 className="flex items-center gap-2 text-2xl font-bold sm:text-3xl">
+            <Shield className="h-6 w-6 shrink-0 sm:h-8 sm:w-8" />
             Admin Dashboard
           </h1>
           <p className="text-muted-foreground mt-2">
@@ -233,7 +233,7 @@ export default function Admin() {
         )}
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList>
+          <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 md:h-10 md:flex-nowrap md:justify-center md:gap-0 md:overflow-x-auto md:scrollbar-hide">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="moderation">
               <Gavel className="mr-1 h-4 w-4" /> Moderation

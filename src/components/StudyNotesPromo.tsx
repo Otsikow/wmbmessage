@@ -57,37 +57,39 @@ export default function StudyNotesPromo() {
         <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-orange-400/15 blur-3xl" />
 
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-          <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
-            <div className="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md">
-              <BookMarked className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" />
-            </div>
-            <div className="space-y-1.5 min-w-0 flex-1">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                <Tag className="h-3 w-3" />
-                Study Library
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md">
+                <BookMarked className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" />
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold leading-tight break-words">
-                Message Study Notes
-              </h2>
-              <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
-                Deep, searchable study notes on the Message of the Hour — with
-                scripture boxes, Brother Branham quotes, key teaching points,
-                and clean formatting for believers, ministers, and pastors.
-              </p>
-              <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-                <span className="inline-flex items-center gap-1 rounded-md bg-background/80 px-2 py-0.5 text-xs text-muted-foreground border border-border">
-                  <BookOpen className="h-3 w-3" />
-                  Scriptures
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-background/80 px-2 py-0.5 text-xs text-muted-foreground border border-border">
-                  <Search className="h-3 w-3" />
-                  Searchable
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-background/80 px-2 py-0.5 text-xs text-muted-foreground border border-border">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                   <Tag className="h-3 w-3" />
-                  Topics
-                </span>
+                  Study Library
+                </div>
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold leading-tight break-words">
+                  Message Study Notes
+                </h2>
               </div>
+            </div>
+            <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-xl">
+              Deep, searchable study notes on the Message of the Hour — with
+              scripture boxes, Brother Branham quotes, key teaching points,
+              and clean formatting for believers, ministers, and pastors.
+            </p>
+            <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-2">
+              <span className="inline-flex items-center gap-1 rounded-md bg-background/80 px-2 py-0.5 text-xs text-muted-foreground border border-border">
+                <BookOpen className="h-3 w-3" />
+                Scriptures
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md bg-background/80 px-2 py-0.5 text-xs text-muted-foreground border border-border">
+                <Search className="h-3 w-3" />
+                Searchable
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md bg-background/80 px-2 py-0.5 text-xs text-muted-foreground border border-border">
+                <Tag className="h-3 w-3" />
+                Topics
+              </span>
             </div>
           </div>
 

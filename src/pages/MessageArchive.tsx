@@ -149,10 +149,10 @@ function TranscriptBody({ message, paragraph, query }: { message: ArchivedMessag
               key={index}
               id={`message-paragraph-${index}`}
               tabIndex={current ? -1 : undefined}
-              className={`grid scroll-mt-28 grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2 gap-y-2 rounded-lg leading-relaxed ${localMatch ? "border border-primary/30 bg-primary/5 p-3 shadow-sm sm:p-4" : current ? "bg-primary/10 p-2" : "p-2"}`}
+              className={`grid scroll-mt-28 grid-cols-1 gap-x-2 gap-y-2 rounded-lg leading-relaxed sm:grid-cols-[2.75rem_minmax(0,1fr)] ${localMatch ? "border border-primary/30 bg-primary/5 p-3 shadow-sm sm:p-4" : current ? "bg-primary/10 p-2" : "p-2"}`}
             >
               {localMatch && search && (
-                <div className="col-span-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-primary/20 pb-2">
+                <div className="col-span-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-primary/20 pb-2 sm:col-span-2">
                   <div className="mr-auto">
                     <p className="text-sm font-semibold text-primary">Paragraph {number || index + 1}</p>
                     <p className="text-xs tabular-nums text-muted-foreground">
@@ -199,7 +199,7 @@ function TranscriptBody({ message, paragraph, query }: { message: ArchivedMessag
                 </div>
               )}
               {!localMatch && <span className="select-none text-sm tabular-nums text-muted-foreground">¶ {number || index + 1}</span>}
-              <p className={`whitespace-pre-line break-words ${localMatch ? "col-span-2 pt-1" : ""}`}>
+              <p className={`whitespace-pre-line break-words ${localMatch ? "col-span-1 pt-1 sm:col-span-2" : ""}`}>
                 {current ? <Highlight text={text} query={localMatch ? search.query : query} /> : text}
               </p>
             </li>

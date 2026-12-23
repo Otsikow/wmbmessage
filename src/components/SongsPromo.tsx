@@ -15,22 +15,22 @@ export default function SongsPromo() {
         <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-accent/20 blur-3xl" />
 
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md">
-              <Music className="h-7 w-7" aria-hidden="true" />
-            </div>
-            <div className="space-y-1">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md">
+                <Music className="h-7 w-7" aria-hidden="true" />
+              </div>
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
                 Song Book
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold leading-tight">
-                Sing along with the full Song Book
-              </h2>
-              <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
-                Hundreds of songs, fully searchable by number, title, or
-                lyrics — formatted for clear, singable reading.
-              </p>
             </div>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-bold leading-tight">
+              Sing along with the full Song Book
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-xl">
+              Hundreds of songs, fully searchable by number, title, or
+              lyrics — formatted for clear, singable reading.
+            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2 md:shrink-0">

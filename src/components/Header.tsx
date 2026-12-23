@@ -41,7 +41,7 @@ export default function Header({
           {showBackButton ? <BackButton fallbackPath={backButtonFallbackPath} className="shrink-0" /> : null}
           <Link to="/" aria-label="Go to homepage" className="flex shrink-0 items-center space-x-1.5 md:space-x-3 group">
             <img src={logoImage} alt="" className="h-7 sm:h-8 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105" />
-            <span className="text-[17px] font-semibold tracking-tight text-foreground md:text-lg md:font-bold md:text-gradient-blue-purple">
+            <span className={cn("text-[17px] font-semibold tracking-tight text-foreground md:text-lg md:font-bold md:text-gradient-blue-purple", showBackButton && "max-[359px]:hidden")}>
               MessageGuide
             </span>
           </Link>

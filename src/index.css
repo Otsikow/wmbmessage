@@ -402,6 +402,17 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  main,
+  section,
+  article {
+    min-width: 0;
+  }
+
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
   @media (width < 768px) {
     :root {
       --app-sans-font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
