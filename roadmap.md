@@ -1,6 +1,6 @@
-# Mobile readability
+# Mobile overlap fixes
 
-- [x] Audit shared layout and public pages at phone widths; record overflow and narrow reading columns.
-- [x] Make shared mobile containers, header, cards, forms, and reading surfaces use the available screen width without changing the hero.
-- [x] Wrap admin section tabs into rows on phones, preserving compact wider-screen navigation.
-- [x] Verify every public route at phone width, recheck desktop layout, and run focused tests and the production build.
+- [x] Reproduce Bible, homepage church-card, and header layout problems at phone widths.
+- [x] Make Bible verses and affected cards use their full available width without clipping or overlap.
+- [x] Audit the same layout patterns across public and signed-in pages, preserving the homepage hero.
+- [x] Verify phone and desktop layouts, run focused tests and the production build, and save the changes.

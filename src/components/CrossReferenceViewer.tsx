@@ -816,13 +816,13 @@ function ManualReferenceDisplay({ reference, onRemove, onNavigate }: ManualRefer
         ) : (
           <div className="space-y-2">
             {displayVerses.map((verse) => (
-              <div key={verse.number} className="flex gap-2 text-sm">
-                <span className="font-semibold text-primary min-w-[1.5rem] flex-shrink-0">
+              <div key={verse.number} className="flex flex-col gap-1 text-sm sm:flex-row sm:gap-2">
+                <span className="shrink-0 font-semibold text-primary sm:min-w-[1.5rem]">
                   {verse.number}
                 </span>
                 <p
                   className={cn(
-                    "reader-typography leading-relaxed break-words flex-1",
+                    "reader-typography w-full min-w-0 flex-1 break-words leading-relaxed",
                     verse.isJesusWords && "text-jesus-words font-medium"
                   )}
                 >
@@ -906,13 +906,13 @@ function CrossReferenceDisplay({ crossRef, onNavigate, isUserRef = false }: Cros
         ) : (
           <div className="space-y-2">
             {displayVerses.map((verse) => (
-              <div key={verse.number} className="flex gap-2 text-sm">
-                <span className="font-semibold text-primary min-w-[1.5rem] flex-shrink-0">
+              <div key={verse.number} className="flex flex-col gap-1 text-sm sm:flex-row sm:gap-2">
+                <span className="shrink-0 font-semibold text-primary sm:min-w-[1.5rem]">
                   {verse.number}
                 </span>
                 <p
                   className={cn(
-                    "reader-typography leading-relaxed break-words flex-1",
+                    "reader-typography w-full min-w-0 flex-1 break-words leading-relaxed",
                     verse.isJesusWords && "text-jesus-words font-medium"
                   )}
                 >

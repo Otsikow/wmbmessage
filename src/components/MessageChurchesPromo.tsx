@@ -11,13 +11,13 @@ export default function MessageChurchesPromo() {
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
         
-        <CardContent className="relative z-10 py-10 px-4 sm:px-6 md:px-10">
-          <div className="flex flex-col lg:flex-row items-center gap-8">
+        <CardContent className="relative z-10 px-4 py-10 sm:px-6 md:px-10">
+          <div className="flex w-full min-w-0 flex-col items-stretch gap-8 lg:flex-row lg:items-center">
             {/* Left side - Icon and content */}
-            <div className="flex-1 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-sm font-medium">
-                <ShieldCheck className="h-4 w-4" />
-                Verified Churches Worldwide
+            <div className="w-full min-w-0 flex-1 space-y-6 text-center lg:text-left">
+              <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-emerald-500/10 px-3 py-2 text-center text-sm font-medium text-emerald-600 dark:text-emerald-400 sm:px-4">
+                <ShieldCheck className="h-4 w-4 shrink-0" />
+                <span>Verified Churches Worldwide</span>
               </div>
               
               <div className="space-y-3">
@@ -32,7 +32,7 @@ export default function MessageChurchesPromo() {
               </div>
 
               {/* Feature highlights */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-4 text-sm">
+              <div className="flex w-full min-w-0 flex-wrap justify-center gap-4 text-sm lg:justify-start">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <MapPin className="h-4 w-4 text-primary" />
                   <span>Global Directory</span>
@@ -48,11 +48,11 @@ export default function MessageChurchesPromo() {
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+              <div className="flex w-full flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center lg:justify-start">
                 <Button 
                   asChild 
                   size="lg" 
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 group"
+                  className="w-full bg-emerald-600 text-white shadow-lg transition-all duration-300 hover:bg-emerald-700 hover:shadow-xl group sm:w-auto"
                 >
                   <Link to="/message-churches">
                     <MapPin className="mr-2 h-5 w-5" />
@@ -64,7 +64,7 @@ export default function MessageChurchesPromo() {
                   asChild 
                   variant="outline" 
                   size="lg"
-                  className="border-primary/30 hover:bg-primary/5"
+                  className="w-full border-primary/30 hover:bg-primary/5 sm:w-auto"
                 >
                   <Link to="/message-churches/submit">
                     Submit Your Church

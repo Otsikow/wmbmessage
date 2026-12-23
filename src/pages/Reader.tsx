@@ -839,7 +839,7 @@ export default function Reader() {
       </div>
 
       {/* Bible Content */}
-      <div className={cn("container mx-auto max-w-5xl px-4 py-5 sm:px-6 md:py-10", hasSelection && "max-md:pb-24")}>
+      <div className={cn("container mx-auto max-w-5xl px-3 py-5 sm:px-6 md:py-10", hasSelection && "max-md:pb-24")}>
         <Card ref={swipeRef} className="border-0 bg-transparent shadow-none md:border md:border-border/60 md:bg-card/95 md:shadow-xl">
           <div className="space-y-5 md:space-y-8 md:px-8 md:py-10 lg:px-12">
             <div className="space-y-1 md:space-y-2 md:text-center">
