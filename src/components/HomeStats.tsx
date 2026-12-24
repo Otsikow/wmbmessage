@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, CalendarCheck, Church, HandHeart, Sparkles } from "lucide-react";
+import { BookOpen, Church } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Card, CardContent, CardDescription, CardHeader, CardIcon, CardTitle } from "@/components/ui/card";
@@ -112,30 +112,6 @@ const HomeStats = () => {
   const stats = useMemo(
     () => [
       {
-        label: "Events created",
-        value: formatCount(counts.events),
-        description: "Community gatherings posted in the last year.",
-        icon: CalendarCheck,
-        accent: "text-primary",
-        href: "/events",
-      },
-      {
-        label: "Prayer requests",
-        value: formatCount(counts.prayerRequests),
-        description: "Hearts lifting one another up each day.",
-        icon: HandHeart,
-        accent: "text-secondary",
-        href: "/prayer-board",
-      },
-      {
-        label: "Testimonies",
-        value: formatCount(counts.testimonies),
-        description: "Stories of hope and answered prayer shared.",
-        icon: Sparkles,
-        accent: "text-amber-300",
-        href: "/testimonies",
-      },
-      {
         label: "Churches in directory",
         value: formatCount(counts.messageChurches),
         description: "Growing list of Message churches worldwide.",
@@ -170,7 +146,7 @@ const HomeStats = () => {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-8 grid gap-4 sm:gap-5 sm:grid-cols-2">
           {stats.map(({ label, value, description, icon: Icon, accent, href }) => (
             <Link
               key={label}
