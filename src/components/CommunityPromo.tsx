@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 // Import community images
 import prayerImage from "@/assets/community-prayer.png";
 import testimoniesImage from "@/assets/community-testimonies.jpg";
-import eventsImage from "@/assets/community-events.png";
+import eventsImage from "@/assets/community-events-portraits.webp.asset.json";
 
 const communityFeatures = [
   {
@@ -29,7 +29,7 @@ const communityFeatures = [
     title: "Events",
     description: "Post and find conventions, revivals, fellowship gatherings, weddings etc.",
     path: "/events",
-    image: eventsImage,
+    image: eventsImage.url,
     imagePosition: "bottom", // crowd at bottom
   },
 ];
