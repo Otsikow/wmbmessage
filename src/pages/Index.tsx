@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import SongsPromo from "@/components/SongsPromo";
 import ChurchPresenterPromo from "@/components/ChurchPresenterPromo";
 import StudyNotesPromo from "@/components/StudyNotesPromo";
+import BibleFilmsPromo from "@/components/BibleFilmsPromo";
 import Navigation from "@/components/Navigation";
 import FeaturedSermons from "@/components/FeaturedSermons";
 import EngagementPrompt from "@/components/engagement/EngagementPrompt";
@@ -62,6 +63,14 @@ const Index = () => {
             description="The Study Notes promo could not load."
           >
             <StudyNotesPromo />
+          </SectionErrorBoundary>
+
+          {/* Bible Films - compact link to the latest film */}
+          <SectionErrorBoundary
+            section="Bible Films"
+            description="The Bible Films promo could not load."
+          >
+            <BibleFilmsPromo />
           </SectionErrorBoundary>
 
           {/* Songs - prominent CTA after Study Notes */}

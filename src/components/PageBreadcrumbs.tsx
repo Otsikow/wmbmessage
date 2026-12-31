@@ -28,6 +28,7 @@ const PATH_LABELS: Record<string, string> = {
   more: "More",
   calendar: "Calendar",
   downloads: "Downloads",
+  films: "Bible Films",
   share: "Share",
   help: "Help Center",
   about: "About",

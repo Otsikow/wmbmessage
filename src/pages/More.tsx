@@ -6,6 +6,7 @@ import {
   Presentation,
   Info,
   Download,
+  Clapperboard,
   Share2,
   Calendar,
   CalendarDays,
@@ -39,6 +40,7 @@ export default function More() {
     {
       title: "Content",
       items: [
+        { icon: Clapperboard, label: "Bible Films", path: "/films" },
         { icon: Download, label: "Downloads", path: "/downloads" },
         {
           icon: Presentation,

@@ -53,6 +53,7 @@ import PrayerBoard from "./pages/PrayerBoard";
 import CreatePrayer from "./pages/CreatePrayer";
 import Songs from "./pages/Songs";
 import StudyNotes from "./pages/StudyNotes";
+import Films from "./pages/Films";
 
 // Auth Pages
 import SignIn from "./pages/Auth/SignIn";
@@ -149,6 +150,16 @@ function App() {
                                   <Route
                                     path="/study-notes/:id/*"
                                     element={withSectionBoundary("Study Note", <StudyNotes />)}
+                                  />
+
+                                  {/* Bible Films */}
+                                  <Route
+                                    path="/films"
+                                    element={withSectionBoundary("Bible Films", <Films />)}
+                                  />
+                                  <Route
+                                    path="/films/:slug"
+                                    element={withSectionBoundary("Bible Film", <Films />)}
                                   />
 
                                   {/* Main Navigation Routes */}

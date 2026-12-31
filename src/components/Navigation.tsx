@@ -7,7 +7,7 @@ const tabs = [
   { path: "/bible", icon: BookOpen, label: "Bible", routes: ["/bible", "/reader", "/search"] },
   { path: "/messages", icon: TextSearch, label: "Messages", routes: ["/messages", "/wmb-sermons", "/message-reader", "/study-notes"] },
   { path: "/songs", icon: Music, label: "Songs", routes: ["/songs"] },
-  { path: "/more", icon: Ellipsis, label: "More", routes: ["/more", "/message-churches", "/events", "/prayer-board", "/testimonies", "/downloads", "/share", "/calendar", "/plans", "/library", "/notes", "/profile", "/help", "/about"] },
+  { path: "/more", icon: Ellipsis, label: "More", routes: ["/more", "/message-churches", "/events", "/prayer-board", "/testimonies", "/films", "/downloads", "/share", "/calendar", "/plans", "/library", "/notes", "/profile", "/help", "/about"] },
 ];
 
 export default function Navigation() {
